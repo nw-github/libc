@@ -251,6 +251,14 @@ cfg_if! {
         pub use crate::fuchsia::*;
 
         prelude!();
+    } else if #[cfg(target_os = "luxe")] {
+        mod primitives;
+        pub use crate::primitives::*;
+
+        mod luxe;
+        pub use crate::luxe::*;
+
+        prelude!();
     } else if #[cfg(target_os = "switch")] {
         mod primitives;
         pub use primitives::*;

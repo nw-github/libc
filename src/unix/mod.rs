@@ -618,6 +618,7 @@ cfg_if! {
         target_os = "openbsd",
         target_os = "nto",
         target_os = "qnx",
+        target_os = "luxe",
     ))] {
         #[link(name = "c")]
         #[link(name = "m")]

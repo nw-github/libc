@@ -140,6 +140,9 @@ cfg_if! {
     } else if #[cfg(target_os = "xous")] {
         mod xous;
         // pub(crate) use xous::*;
+    } else if #[cfg(target_os = "luxe")] {
+        mod luxe;
+        pub(crate) use luxe::*;
     }
 }
 
