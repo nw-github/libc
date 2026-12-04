@@ -476,7 +476,6 @@ pub const MAP_FIXED: c_int = 8;
 
 pub const MAP_FAILED: *mut c_void = !0 as *mut c_void;
 
-
 pub const SO_DEBUG: c_int = 1;
 pub const SO_REUSEADDR: c_int = 2;
 pub const SO_TYPE: c_int = 3;
@@ -517,16 +516,13 @@ pub const MSG_PEEK: c_int = 2;
 
 int_enum! {
     enum signal : i32 {
-        SIGQUIT,
+        SIGHUP = 1,
         SIGINT,
-        SIGTSTP,
-        SIGTTIN,
-        SIGTTOU,
-        SIGHUP,
-        SIGWINCH,
+        SIGQUIT,
         SIGILL,
         SIGTRAP,
         SIGABRT,
+        SIGIOT,
         SIGBUS,
         SIGFPE,
         SIGKILL,
@@ -536,16 +532,23 @@ int_enum! {
         SIGPIPE,
         SIGALRM,
         SIGTERM,
+        SIGSTKFLT,
         SIGCHLD,
+        SIGCLD,
         SIGCONT,
         SIGSTOP,
+        SIGTSTP,
+        SIGTTIN,
+        SIGTTOU,
         SIGURG,
         SIGXCPU,
         SIGXFSZ,
         SIGVTALRM,
         SIGPROF,
+        SIGWINCH,
         SIGIO,
         SIGPOLL,
+        SIGPWR,
         SIGSYS,
     }
 }
@@ -646,6 +649,8 @@ pub const EAI_OVERFLOW: c_int = -12;
 
 pub const MADV_DONTNEED: c_int = 0;
 pub const MADV_NORMAL: c_int = 1;
+pub const MADV_WILLNEED: c_int = 2;
+pub const MADV_RANDOM: c_int = 4;
 
 pub const PATH_MAX: c_int = 4096;
 
@@ -933,6 +938,7 @@ f! {
 // EXTERN_FN
 
 #[link(name = "c")]
+#[link(name = "m")]
 extern "C" {}
 
 extern "C" {
