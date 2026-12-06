@@ -60,7 +60,7 @@ pub type loff_t = crate::off_t;
 pub type fsfilcnt_t = i64;
 pub type fsblkcnt_t = i64;
 
-pub type pthread_t = pid_t;
+pub type pthread_t = *mut c_void;
 pub type pthread_key_t = c_uint;
 
 pub type locale_t = c_int;
@@ -1162,6 +1162,8 @@ extern "C" {
     pub fn lstat(path: *const c_char, buf: *mut stat) -> c_int;
 
     pub fn fsync(fd: c_int) -> c_int;
+
+    pub fn execpath(buffer: *mut c_char, len: *mut size_t) -> c_int;
 
     pub fn setenv(name: *const c_char, val: *const c_char, overwrite: c_int) -> c_int;
     pub fn unsetenv(name: *const c_char) -> c_int;
